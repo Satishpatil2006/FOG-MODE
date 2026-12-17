@@ -1,0 +1,28 @@
+{
+  "trains": [
+    {
+      "train_number": "12001",
+      "train_name": "Express A",
+      "departure_minutes": 60,
+      "arrival_minutes": 120
+    },
+    {
+      "train_number": "12002",
+      "train_name": "Express B",
+      "departure_minutes": 75,
+      "arrival_minutes": 135
+    },
+    {
+      "train_number": "12003",
+      "train_name": "Express C",
+      "departure_minutes": 90,
+      "arrival_minutes": 150
+    },
+    {
+      "train_number": "12004",
+      "train_name": "Express D",
+      "departure_minutes": 110,
+      "arrival_minutes": 170
+    }
+  ]
+}
