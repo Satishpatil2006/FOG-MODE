@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 from datetime import datetime
+import os
 import sqlite3
 from typing import Literal
 
@@ -122,12 +123,20 @@ app = FastAPI(
 # CORS CONFIGURATION
 # =====================================================
 
+_configured_origins = os.getenv("FRONTEND_ORIGIN", "")
+_allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in _configured_origins.split(",")
+    if origin.strip()
+]
+_allowed_origins.extend([
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+])
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
-    ],
+    allow_origins=list(dict.fromkeys(_allowed_origins)),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import uuid
 
@@ -11,7 +12,7 @@ from datetime import datetime, timezone
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DB_PATH = BASE_DIR / "data" / "fog_mode.db"
+DB_PATH = Path(os.getenv("FOG_MODE_DB_PATH", str(BASE_DIR / "data" / "fog_mode.db")))
 
 
 # =====================================================
